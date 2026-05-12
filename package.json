@@ -1,0 +1,27 @@
+{
+  "name": "todo-backend",
+  "version": "1.0.0",
+  "description": "Todo API backend (Node.js)",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "repair:todos": "node scripts/repair-todos-utf8.mjs",
+    "repair:todos:wipe": "node scripts/repair-todos-utf8.mjs --drop-all"
+  },
+  "keywords": [
+    "todo",
+    "api"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.0",
+    "mongoose": "^8.9.0"
+  }
+}
