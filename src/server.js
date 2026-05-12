@@ -53,5 +53,14 @@ app.use("/todos", todoUpdateRouter);
 app.use("/todos", todoDeleteRouter);
 
 app.get("/health", (_req, res) => {
-  res.json({ ok: true });
+  const uri = process.env.MONGODB_URI;
+  const mongoConfigured =
+    typeof uri === "string" && uri.trim().replace(/^["']|["']$/g, "").length > 0;
+  res.json({
+    ok: true,
+    mongo: {
+      configured: mongoConfigured,
+      readyState: mongoose.connection.readyState,
+    },
+  });
 });
